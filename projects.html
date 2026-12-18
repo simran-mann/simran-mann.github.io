@@ -8,86 +8,116 @@
 </head>
 <body>
 
-  <header>
-    <h1>Projects</h1>
-    <a href="index.html" class="button">Home</a>
-  </header>
-
-  <main>
-
-    <section>
-      <h2>USB Audio Player</h2>
+<header class="band">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
       <ul>
-        <li>Developed embedded firmware for an STM32F407 to function as a USB audio output device, implementing the USB Device Library for audio streaming</li>
-        <li>Configured the CS43L22 audio codec over I2C and streamed digital audio data via I2S to drive DAC output</li>
-        <li>Implemented audio buffering using DMA for smooth playback, and wrote a custom UART debugging tool to trace peripheral registers and buffer timing</li>
+        <li class="wordmark"><a href="index.html">Simran Mann</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="baking.html">Baking</a></li>
+        <li><a href="Simran_Mann_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
-    </section>
+    </nav>
+    <h1>Projects</h1>
+    <p class="lede">Embedded work first, then the systems and software projects.</p>
+  </div>
+</header>
 
-    <section style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
-      <img src="images/clock.jpg" alt="Digital Embedded Clock" class="project-pic" style="max-width: 350px; margin-top: 0;" />
-      <div style="flex: 1; min-width: 300px;">
-        <h2>Digital Embedded Clock</h2>
+<main>
+  <section class="wrap" aria-labelledby="embedded">
+    <h2 id="embedded" class="group-title">Embedded</h2>
+
+    <article class="project">
+      <h3>USB Audio Player</h3>
+      <div>
         <ul>
-          <li>Developed a digital clock displaying the current date and time on an LCD screen, with support for adjusting the time, date, and alarm settings</li>
-          <li>Configured the LCD and touchscreen modules using SPI, and used the LVGL graphics library to display features with text, colors, and other graphical elements such as boxes for a calendar</li>
-          <li>Implemented touchscreen functionality using interrupt-driven event handling to allow efficient data updates</li>
+          <li>Developed embedded firmware for an STM32F407 to function as a USB audio output device, implementing the USB Device Library for audio streaming</li>
+          <li>Configured the CS43L22 audio codec over I2C and streamed digital audio data via I2S to drive DAC output</li>
+          <li>Implemented audio buffering using DMA for smooth playback, and wrote a custom UART debugging tool to trace peripheral registers and buffer timing</li>
         </ul>
       </div>
-    </section>
+    </article>
 
-    <section>
-      <h2>Decaf Compiler</h2>
-      <ul>
-        <li>Developed a compiler for a C-like language using Flex/Bison and LLVM IR, including SSA-form code generation and short-circuit evaluation</li>
-        <li>Gained practical experience with parsing, semantic analysis, and machine code generation pipelines</li>
-        <li>Built a C runtime and Python scripts to automate testing, validating compilation and execution of code</li>
-      </ul>
-    </section>
+    <article class="project">
+      <h3>Digital Embedded Clock</h3>
+      <div>
+        <ul>
+          <li>Developed a digital clock displaying the current date and time on an LCD screen, with support for adjusting the time, date, and alarm settings</li>
+          <li>Configured the LCD and touchscreen modules using SPI, and used the LVGL graphics library to display text, colors, and graphical elements such as boxes for a calendar</li>
+          <li>Implemented touchscreen functionality using interrupt-driven event handling to allow efficient data updates</li>
+        </ul>
+        <img class="project-pic" src="images/clock.jpg" alt="The digital embedded clock showing the time and date on its LCD" loading="lazy" />
+      </div>
+    </article>
+  </section>
 
-    <section>
-      <h2>Concurrent Data Structures Benchmarking</h2>
-      <ul>
-        <li>Implemented non-blocking queues (<a href="https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf" target="_blank">Michael &amp; Scott queue</a>), stacks, and sets using lock-free linked lists</li>
-        <li>Benchmarked these data structures under multi-producer/multi-consumer workloads to analyze contention</li>
-        <li>Addressed ABA problems via version-tagged pointers and Compare-and-swap (CAS)</li>
-      </ul>
-    </section>
+  <section class="wrap" aria-labelledby="systems">
+    <h2 id="systems" class="group-title">Systems and software</h2>
 
-    <section>
-      <h2>Parallel and Distributed Graph Algorithms</h2>
-      <ul>
-        <li>Implemented parallel PageRank and Triangle Counting graph algorithms using both <code>std::thread</code> for shared memory systems, and MPI across nodes in a cluster</li>
-        <li>Scaled implementations from single-node multithreaded execution to distributed MPI-based execution, optimizing message-passing to reduce synchronization overhead</li>
-        <li>Evaluated vertex-based, edge-based, and dynamic task decomposition approaches to improve load balance and inter-process communication</li>
-      </ul>
-    </section>
+    <article class="project">
+      <h3>Decaf Compiler</h3>
+      <div>
+        <ul>
+          <li>Developed a compiler for a C-like language using Flex/Bison and LLVM IR, including SSA-form code generation and short-circuit evaluation</li>
+          <li>Gained practical experience with parsing, semantic analysis, and machine code generation pipelines</li>
+          <li>Built a C runtime and Python scripts to automate testing, validating compilation and execution of code</li>
+        </ul>
+      </div>
+    </article>
 
-    <section>
-      <h2>Rust-Haskell Language Interoperability</h2>
-      <ul>
-        <li>Built a DSL interpreter demonstrating cross-language interoperability between Rust and Haskell using Foreign Function Interface (FFI)</li>
-        <li>Implemented typechecking and type inference in Haskell to validate expressions with overloaded functions for integer and vector types</li>
-        <li>Designed low-level evaluation logic in Rust, with all data structures created and managed through the Rust memory model for better performance</li>
-        <li>Used FFI to bridge the languages: Haskell performs high-level type analysis while Rust handles efficient runtime execution and memory management</li>
-        <li>Implemented unsafe Rust operations with raw pointers and <code>extern "C"</code> functions to enable seamless data passing between the two languages</li>
-      </ul>
-    </section>
+    <article class="project">
+      <h3>Concurrent Data Structures Benchmarking</h3>
+      <div>
+        <ul>
+          <li>Implemented non-blocking queues (<a href="https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf" target="_blank" rel="noopener">Michael &amp; Scott queue</a>), stacks, and sets using lock-free linked lists</li>
+          <li>Benchmarked these data structures under multi-producer/multi-consumer workloads to analyze contention</li>
+          <li>Addressed ABA problems via version-tagged pointers and Compare-and-swap (CAS)</li>
+        </ul>
+      </div>
+    </article>
 
-    <section style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
-      <div style="flex: 1; min-width: 300px;">
-        <h2>Network Traffic Classification</h2>
+    <article class="project">
+      <h3>Parallel and Distributed Graph Algorithms</h3>
+      <div>
+        <ul>
+          <li>Implemented parallel PageRank and Triangle Counting graph algorithms using both <code>std::thread</code> for shared memory systems, and MPI across nodes in a cluster</li>
+          <li>Scaled implementations from single-node multithreaded execution to distributed MPI-based execution, optimizing message-passing to reduce synchronization overhead</li>
+          <li>Evaluated vertex-based, edge-based, and dynamic task decomposition approaches to improve load balance and inter-process communication</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Rust-Haskell Language Interoperability</h3>
+      <div>
+        <ul>
+          <li>Built a DSL interpreter demonstrating cross-language interoperability between Rust and Haskell using Foreign Function Interface (FFI)</li>
+          <li>Implemented typechecking and type inference in Haskell to validate expressions with overloaded functions for integer and vector types</li>
+          <li>Designed low-level evaluation logic in Rust, with all data structures created and managed through the Rust memory model for better performance</li>
+          <li>Used FFI to bridge the languages: Haskell performs high-level type analysis while Rust handles efficient runtime execution and memory management</li>
+          <li>Implemented unsafe Rust operations with raw pointers and <code>extern "C"</code> functions to enable seamless data passing between the two languages</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Network Traffic Classification</h3>
+      <div>
         <ul>
           <li>Developed ML models for classifying network traffic as benign or malicious using decision trees, KNN, and neural networks</li>
           <li>Implemented a 3-layer neural network classifier using PyTorch with ReLU activation functions and dropout regularization to prevent overfitting</li>
           <li>Trained the model over 20 epochs, achieving 99% accuracy on test data with high precision and recall for normal traffic detection</li>
           <li>Compared performance across multiple algorithms to evaluate tradeoffs between accuracy, precision, and recall for attack detection</li>
         </ul>
+        <img class="project-pic" src="images/network.jpg" alt="Presenting the network traffic classification project" loading="lazy" />
       </div>
-      <img src="images/network.jpg" alt="Network Traffic Classification presentation" class="project-pic" style="max-width: 350px; margin-top: 0;" />
-    </section>
+    </article>
+  </section>
+</main>
 
-  </main>
+<footer class="site-foot">
+  <div class="wrap">Simran Mann, 2026</div>
+</footer>
 
 </body>
 </html>

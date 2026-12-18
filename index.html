@@ -4,111 +4,131 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simran Mann</title>
+  <meta name="description" content="Simran Mann is a computing science student at SFU, graduating April 2027, with a passion for firmware and embedded systems." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="intro-header">
-  <img src="images/me.jpg" alt="Simran Mann" class="profile-pic" />
+<header class="band">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="baking.html">Baking</a></li>
+        <li><a href="Simran_Mann_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
 
-  <div class="intro-text" style="width: 100%; max-width: 1000px; margin: 0 auto; padding: 16px;">
-    <p>
-      I'm a computing science student at SFU who discovered I love looking under the hood.
-      I'm drawn to the layers where software meets hardware: firmware, operating systems,
-      and the low-level details that make a system actually work.
-      <br><br>
-      I enjoy tackling challenging problems in my studies and personal projects,
-      and I love tracking down the root cause of a bug, even when it takes me from the code
-      down to the hardware.
-    </p>
-
-    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px; max-width: 200px;">
-      <a href="projects.html" class="button">My projects</a>
-      <a href="Simran_Mann_Resume.pdf" class="button" target="_blank">See my resume</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Simran Mann</h1>
+        <p class="lede">
+          I'm a computing science student at SFU, graduating April 2027, and I'm passionate about firmware.
+          I like working close to the hardware, from configuring peripherals and reading datasheets
+          to tracing a bug from the code down to the hardware.
+        </p>
+        <p>
+          I've worked on firmware at AMD, on autonomous soccer robots, and on embedded projects
+          like a USB audio player.
+        </p>
+        <p class="actions">
+          <a class="button primary" href="projects.html">See my projects</a>
+          <a class="button" href="Simran_Mann_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </p>
+      </div>
+      <img class="portrait" src="images/me.jpg" alt="Simran Mann" width="877" height="900" />
     </div>
 
-    <div style="margin-top: 24px;">
-      I also love baking! Check out some of my favourite recipes <a href="baking.html">here</a>.
-      <br><br>
-      I made this website to document my experience in software and my passion for baking,
-      so I'm well aware there is room to improve the front-end!
-    </div>
+    <figure class="wave">
+      <div class="wave-scroll">
+        <svg viewBox="0 0 1210 262" role="img" aria-labelledby="wave-title wave-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="wave-title">I2C write transaction</title>
+          <desc id="wave-desc">Two signal traces, a clock line and a data line, showing a start condition, the sensor address 0x48 with a write bit, an acknowledge, the data byte 0x1A, a second acknowledge and a stop condition.</desc>
+          <g class="grid"><line x1="160" y1="28" x2="160" y2="212"/><line x1="212" y1="28" x2="212" y2="212"/><line x1="264" y1="28" x2="264" y2="212"/><line x1="316" y1="28" x2="316" y2="212"/><line x1="368" y1="28" x2="368" y2="212"/><line x1="420" y1="28" x2="420" y2="212"/><line x1="472" y1="28" x2="472" y2="212"/><line x1="524" y1="28" x2="524" y2="212"/><line x1="576" y1="28" x2="576" y2="212"/><line x1="628" y1="28" x2="628" y2="212"/><line x1="680" y1="28" x2="680" y2="212"/><line x1="732" y1="28" x2="732" y2="212"/><line x1="784" y1="28" x2="784" y2="212"/><line x1="836" y1="28" x2="836" y2="212"/><line x1="888" y1="28" x2="888" y2="212"/><line x1="940" y1="28" x2="940" y2="212"/><line x1="992" y1="28" x2="992" y2="212"/><line x1="1044" y1="28" x2="1044" y2="212"/><line x1="1096" y1="28" x2="1096" y2="212"/></g>
+          <text class="chan scl-label" x="0" y="76">SCL</text>
+          <text class="chan sda-label" x="0" y="180">SDA</text>
+          <path class="trace scl" pathLength="1" d="M120,46 H160 L160,46 L163,96 H186 L189,46 H212 L212,46 L215,96 H238 L241,46 H264 L264,46 L267,96 H290 L293,46 H316 L316,46 L319,96 H342 L345,46 H368 L368,46 L371,96 H394 L397,46 H420 L420,46 L423,96 H446 L449,46 H472 L472,46 L475,96 H498 L501,46 H524 L524,46 L527,96 H550 L553,46 H576 L576,46 L579,96 H602 L605,46 H628 L628,46 L631,96 H654 L657,46 H680 L680,46 L683,96 H706 L709,46 H732 L732,46 L735,96 H758 L761,46 H784 L784,46 L787,96 H810 L813,46 H836 L836,46 L839,96 H862 L865,46 H888 L888,46 L891,96 H914 L917,46 H940 L940,46 L943,96 H966 L969,46 H992 L992,46 L995,96 H1018 L1021,46 H1044 L1044,46 L1047,96 H1070 L1073,46 H1096 H1140"/>
+          <path class="trace sda" pathLength="1" d="M120,150 H140 L143,200 H166 L169,150 H218 L221,200 H322 L325,150 H374 L377,200 H790 L793,150 H894 L897,200 H946 L949,150 H998 L1001,200 H1116 L1119,150 H1140"/>
+          <g class="ann"><path d="M132,218 V224 H168 V218"/><text x="150" y="246">Start</text><path d="M164,218 V224 H520 V218"/><text x="342.0" y="246">Address 0x48</text><path d="M528,218 V224 H572 V218"/><text x="550.0" y="246">Write</text><path d="M580,218 V224 H624 V218"/><text x="602.0" y="246">ACK</text><path d="M632,218 V224 H1040 V218"/><text x="836.0" y="246">Data 0x1A</text><path d="M1048,218 V224 H1092 V218"/><text x="1070.0" y="246">ACK</text><path d="M1106,218 V224 H1130 V218"/><text x="1118" y="246">Stop</text></g>
+        </svg>
+      </div>
+    </figure>
   </div>
 </header>
 
-<section style="max-width: 720px; margin: 48px auto;">
-  <h1>Experience</h1>
-</section>
+<main>
+  <section class="wrap" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
 
-<section style="max-width: 720px; margin: 48px auto;">
-  <h2>AMD · Firmware Engineer Intern</h2>
-  <p style="color: #555555; line-height: 1.7;">
-    May 2026 – December 2026
-    <br>
-    At AMD, I worked on low-level firmware and system debugging, following problems across the
-    hardware–software boundary, from signals on the board up through the software stack.
-    I developed low-level firmware, traced issues through the rest of the system,
-    and learned how much of a product's reliability depends on the details underneath it.
-  </p>
-</section>
+    <ol class="bus">
+      <li>
+        <div class="when">May 2026 – Dec 2026</div>
+        <div class="what">
+          <h3>AMD</h3>
+          <p class="role">Firmware Engineer Intern</p>
+          <p>
+            I worked on low-level firmware and system debugging, following problems across the
+            hardware–software boundary, from signals on the board up through the software stack.
+            I developed low-level firmware, traced issues through the rest of the system,
+            and learned how much of a product's reliability depends on the details underneath it.
+          </p>
+        </div>
+      </li>
 
-<section style="max-width: 720px; margin: 48px auto;">
-  <h2>SFU Robot Soccer · Firmware Developer</h2>
-  <p style="color: #555555; line-height: 1.7;">
-    May 2025 – August 2026
-    <br>
-    At SFU Robot Soccer, I worked on the development, testing, and debugging of firmware for the
-    robot motherboards and basestation, ensuring the robots receive commands from the AI agent
-    developed by the software team and respond in real time. I designed and implemented the
-    basestation firmware to receive and parse packets from the software team and relay them over
-    LoRa to the robots, which then schedule tasks and execute commands accordingly. Working in a
-    team spanning firmware, software, and electronics taught me a lot about bare-metal C
-    programming, system integration, and effective teamwork.
-  </p>
-</section>
+      <li>
+        <div class="when">May 2025 – Aug 2026</div>
+        <div class="what">
+          <h3>SFU Robot Soccer</h3>
+          <p class="role">Firmware Developer</p>
+          <p>
+            I worked on the development, testing, and debugging of firmware for the robot
+            motherboards and basestation, so the robots receive commands from the AI agent built by
+            the software team and respond in real time. I designed and implemented the basestation
+            firmware that receives and parses packets from the software team and relays them over
+            LoRa to the robots, which then schedule tasks and execute commands. Working across
+            firmware, software, and electronics taught me a lot about bare-metal C, system
+            integration, and teamwork.
+          </p>
+        </div>
+      </li>
 
-<section style="max-width: 720px; margin: 48px auto;">
-  <h2>NETGEAR · Software Test Engineer (Co-op)</h2>
-  <p style="color: #555555; line-height: 1.7;">
-    September 2024 – April 2025
-    <br>
-    My co-op as a Software Test Engineer at NETGEAR was not a typical coding job; it was really
-    hands-on, and as a result, I took away a lot more from the experience. I was responsible for
-    bringing up an entire test chamber on my own, including network configurations and topologies,
-    and had to consider the end goal: what we were trying to achieve and how to make the setup
-    convenient for the team. I took it upon myself to streamline processes, automate routine
-    firmware tests, and reduce a full day of work to about two hours of offline testing.
-    This taught me to be self-reliant and sharpened my problem-solving skills, allowing me to
-    quickly identify issues and devise effective solutions. It was rewarding to see how much
-    impact small improvements could have on the team's productivity and efficiency.
-  </p>
-</section>
+      <li>
+        <div class="when">Sept 2024 – Apr 2025</div>
+        <div class="what">
+          <h3>NETGEAR</h3>
+          <p class="role">Software Test Engineer (Co-op)</p>
+          <p>
+            This co-op wasn't a typical coding job. It was hands-on, and I took a lot from it.
+            I brought up an entire test chamber on my own, including network configurations and
+            topologies, and had to keep the end goal in mind: what we were trying to achieve and
+            how to make the setup convenient for the team. I automated routine firmware tests and
+            cut a full day of work to about two hours of offline testing. It taught me to be
+            self-reliant, and showed me how much small improvements can do for a team's productivity.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
 
-<section style="max-width: 720px; margin: 48px auto;">
-  <h1>My Goal</h1>
-  <p style="color: #555555; line-height: 1.7;">
-    I'm graduating in April 2027 and looking for full-time roles in embedded systems, firmware,
-    and low-level software. Having worked on both the hands-on testing side and the development
-    side of low-level systems, I want to contribute to production-level systems and collaborate
-    with highly motivated people. If you'd like to discuss a project or role, please reach out
-    on LinkedIn or by email below.
-  </p>
-</section>
-
-<section style="max-width: 720px; margin: 48px auto;">
-  <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-    <a href="https://www.linkedin.com/in/simran-mann-a65a44237/?msg=true"
-       class="button"
-       target="_blank"
-       rel="noopener noreferrer">
-      Message me on LinkedIn
-    </a>
-
-    <a href="mailto:simranmann2004@gmail.com" class="button">
-      Email
-    </a>
+<section class="band closing" aria-labelledby="next">
+  <div class="wrap">
+    <h2 id="next">What's next</h2>
+    <p>
+      I graduate in April 2027 and I'm looking for full-time roles in embedded systems, firmware,
+      and low-level software. If you're working on something in that space, I'd like to hear about it.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="mailto:simranmann2004@gmail.com">Email me</a>
+      <a class="button" href="https://www.linkedin.com/in/simran-mann-a65a44237/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="button" href="https://github.com/simran-mann" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
   </div>
 </section>
+
+<footer class="site-foot">
+  <div class="wrap">Simran Mann, 2026</div>
+</footer>
 
 </body>
 </html>

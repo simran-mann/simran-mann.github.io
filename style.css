@@ -1,190 +1,626 @@
-/* Base reset */
-* {
+/* Simran Mann: firmware portfolio
+   Palette comes from a printed circuit board: solder-mask green, gold plating, silkscreen white. */
+
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+:root {
+  --mask: #0e3b2f;       /* solder-mask green */
+  --mask-deep: #092a22;
+  --gold: #dcb65f;       /* gold plating */
+  --silk: #f4f6ef;       /* silkscreen white */
+  --paper: #f1f4ef;      /* cool lab-paper grey */
+  --ink: #16231d;
+  --muted: #4a5a52;
+  --rule: #c9d2ca;
+  --link: #0b5a44;
+
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 70rem;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-/* Typography & layout */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-               Roboto, Helvetica, Arial, sans-serif;
-  background-color: #ffffff;
-  color: #111111;
-  line-height: 1.6;
-
-  max-width: 1100px;
-    /* max-width: none; */
-  margin: 48px auto;
-  padding:  0 24px 100px 24px;
-  overflow-x: hidden; /*prevent horizontal scrolling */
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--text);
 }
 
-/* Header */
-header {
-  margin-bottom: 48px;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-header h1 {
-  font-size: 2.2rem;
-  margin-bottom: 8px;
-}
-
-header p {
-  color: #555555;
-}
-
-/* Sections */
-section {
-  margin-bottom: 40px;
-}
-
-section h2 {
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-}
-
-/* Project entries */
-article {
-  margin-bottom: 20px;
-}
-
-article h3 {
-  font-size: 1.1rem;
-  margin-bottom: 4px;
-}
-
-/* Links */
 a {
-  color: #0066cc;
-  text-decoration: none;
+  color: var(--link);
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-/* Footer */
-footer {
-  margin-top: 64px;
-  font-size: 0.9rem;
-  color: #777777;
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
 }
 
-.profile-pic {
-  width: 400px;     
-  height: 400px;     
-  min-width: 120px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  object-fit: cover;
+.band :focus-visible {
+  outline-color: var(--gold);
 }
 
-/* .profile-pic {
-  width: clamp(220px, 25vw, 320px);
-  height: auto;
-} */
-
-/* .project-pic {
-  width: 330px;     
-  height: 330px;     
-  min-width: 100px;
-  border-radius: 0%;
-  flex-shrink: 0;
-  object-fit: cover;
-} */
-
-.project-pic {
-  max-width: 500px;   
-  width: 100%;     
-  height: auto;      
-  margin-top: 12px;
-  border-radius: 8px;
-  display: block;     
-}
-
-.intro-header {
-  display: flex;
-  align-items: flex-start;       /* vertically centers text with image */
-  gap: 24px;                 /* space between image and text */
-  margin-bottom: 48px;
-
-  flex-wrap: wrap;
-  max-width: 100%; 
+.wrap {
   width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.intro-text {
-  flex: 1;                   /* text takes remaining space */
-  min-width: 300px;
+/* ---------- Headings ---------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  margin: 0;
 }
 
-.intro-text h1 {
-  margin-top: 0;
-  font-size: 2rem;
+h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
 }
 
-.intro-text p {
-  color: #555555;
-  line-height: 1.6;
+h3 {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
 }
 
+/* ---------- Green band (page header and closing) ---------- */
 
-.baking-pic {
-  max-width: 500px;   
-  width: 100%;     
-  height: auto;      
-  margin-top: 12px;
-  border-radius: 8px;
-  display: block;     
+.band {
+  background: var(--mask);
+  color: var(--silk);
 }
 
+.band a {
+  color: var(--gold);
+}
 
+.band > .wrap {
+  padding-block: 1.25rem 3.5rem;
+}
 
-/* @media (max-width: 600px) {
-  body {
-    margin: 24px 12px;
-  }
-  
-  .profile-pic {
-    width: 300px;
-    height: 300px;
-  }
-  
-  .intro-header {
-    gap: 16px;
-  }
-} */
+.band h1 {
+  font-weight: 800;
+  font-size: clamp(3.6rem, 10vw, 6.5rem);
+  line-height: 0.92;
+  margin-top: 3.5rem;
+}
 
+.band .lede {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+  color: rgba(244, 246, 239, 0.88);
+}
 
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: baseline;
+}
 
-.recipe-link {
-  color: #7a4a2e;
+.site-nav .wordmark {
+  margin-right: auto;
+  font: 700 1.6rem/1 var(--display);
+  letter-spacing: 0.01em;
+}
+
+.site-nav a {
+  color: var(--silk);
   text-decoration: none;
   font-weight: 500;
 }
 
-.recipe-link:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.site-nav a[aria-current="page"] {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Buttons ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.band .button:hover {
+  background: var(--gold);
+  color: var(--mask);
+  text-decoration: none;
+}
+
+.band .button.primary {
+  background: var(--gold);
+  color: var(--mask);
+}
+
+.band .button.primary:hover {
+  background: var(--silk);
+  border-color: var(--silk);
+}
+
+/* ---------- Home: hero ---------- */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-top: 3.5rem;
+}
+
+.hero-grid h1 {
+  margin-top: 0;
+}
+
+.hero-grid p {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  color: rgba(244, 246, 239, 0.9);
+}
+
+.hero-grid .lede {
+  font-size: 1.25rem;
+  color: var(--silk);
+}
+
+.portrait {
+  display: block;
+  width: clamp(11rem, 24vw, 17rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 10px 10px 0 var(--mask-deep);
+}
+
+/* ---------- The memorable thing: a decoded I2C trace ---------- */
+
+.wave {
+  margin: 3.5rem 0 0;
+}
+
+.wave-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.wave svg {
+  display: block;
+  width: 100%;
+  min-width: 46rem;
+  height: auto;
+}
+
+.wave figcaption {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  color: rgba(244, 246, 239, 0.72);
+}
+
+.wave .grid line {
+  stroke: var(--silk);
+  stroke-opacity: 0.09;
+  stroke-width: 1;
+}
+
+.wave .trace {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.wave .scl {
+  stroke: var(--gold);
+}
+
+.wave .sda {
+  stroke: var(--silk);
+}
+
+.wave .chan {
+  font: 600 15px var(--text);
+}
+
+.wave .chan.scl-label {
+  fill: var(--gold);
+}
+
+.wave .chan.sda-label {
+  fill: var(--silk);
+}
+
+.wave .ann text {
+  font: 500 14px var(--text);
+  fill: rgba(244, 246, 239, 0.85);
+  text-anchor: middle;
+}
+
+.wave .ann path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave .trace {
+    stroke-dashoffset: 1;
+    animation: draw 2.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s forwards;
+  }
+
+  .wave .ann {
+    opacity: 0;
+    animation: reveal 0.7s ease 2.5s forwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Page body ---------- */
+
+main {
+  padding-block: 4.5rem 6rem;
+}
+
+main > section + section,
+section + section {
+  margin-top: 4.5rem;
+}
+
+.section-intro {
+  max-width: 38rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* ---------- Experience: a timeline, so it is genuinely a sequence ---------- */
+
+.bus {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+}
+
+.bus li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+  padding-bottom: 3.25rem;
+}
+
+.bus li:last-child {
+  padding-bottom: 0;
+}
+
+.bus .when {
+  padding-top: 0.3rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bus .what {
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 2px solid var(--mask);
+}
+
+.bus li:last-child .what {
+  border-left-color: transparent;
+}
+
+.bus li:last-child .what::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  height: 0.75rem;
+  border-left: 2px solid var(--mask);
+}
+
+.bus .what::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.25rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--gold);
+  border: 3px solid var(--mask);
+  border-radius: 1px;
+}
+
+.bus .role {
+  margin: 0.4rem 0 0.9rem;
+  font-weight: 600;
+}
+
+.bus p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.bus .role + p {
+  color: var(--ink);
+}
+
+/* ---------- Projects: ruled rows, not cards ---------- */
+
+.project {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project h3 {
+  padding-top: 0.15rem;
+}
+
+.project ul {
+  max-width: 42rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.project li {
+  margin-bottom: 0.55rem;
+}
+
+.project li:last-child {
+  margin-bottom: 0;
+}
+
+.project .project-pic {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 1.5rem 0 0;
+  border-radius: 4px;
+}
+
+.group-title {
+  margin-bottom: 1.5rem;
+}
+
+.group-title + .project-list {
+  border-top: 0;
+}
+
+/* ---------- Baking ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--mask);
+  border-radius: 4px;
+}
+
+.gallery figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.recipe-link {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: var(--link);
+}
+
+/* ---------- Recipe pages ---------- */
+
+.recipe {
+  max-width: 46rem;
+}
+
+.recipe h2 {
+  margin-bottom: 0.9rem;
+}
+
+.recipe ul,
+.recipe ol {
+  padding-left: 1.3rem;
+}
+
+.recipe li {
+  margin-bottom: 0.5rem;
 }
 
 .gallery-img {
   width: 100%;
-  height: 200px; /* pick a consistent height */
-  object-fit: cover; /* crops but keeps aspect ratio */
-  border-radius: 4px; /* optional, makes it look nicer */
+  height: 12.5rem;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
-/* Intro card treatment */
-.intro-header {
-  background: #fafafa;
-  padding: 80px 0;
+/* ---------- Closing band ---------- */
+
+.closing > .wrap {
+  padding-block: 4rem 4.5rem;
 }
 
-.intro-inner {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 48px;
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.06);
+.closing h2 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 800;
+}
+
+.closing p {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+  color: rgba(244, 246, 239, 0.9);
+}
+
+.closing .actions {
+  margin-top: 2rem;
+}
+
+.site-foot {
+  background: var(--mask-deep);
+  color: rgba(244, 246, 239, 0.7);
+  font-size: 0.9rem;
+}
+
+.site-foot .wrap {
+  padding-block: 1.25rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 52rem) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    order: -1;
+    width: 9.5rem;
+    box-shadow: 6px 6px 0 var(--mask-deep);
+  }
+
+  .bus li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .bus .when {
+    padding-left: 2.5rem;
+    padding-top: 0;
+  }
+
+  .bus .what {
+    margin-left: 0.35rem;
+    padding-left: 2.15rem;
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .band h1 {
+    margin-top: 2.5rem;
+  }
+
+  .site-nav .wordmark {
+    flex-basis: 100%;
+  }
 }
